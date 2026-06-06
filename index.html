@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 Recettes Sans Gluten – Transformez Votre Cuisine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --verde: #2d7a4f;
+            --verde-claro: #4caf7d;
+            --dourado: #f0c040;
+            --laranja: #e07b39;
+            --bege: #fdf6ec;
+            --branco: #ffffff;
+            --cinza: #f4f4f4;
+            --texto: #2c2c2c;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            color: var(--texto);
+            background: var(--bege);
+            overflow-x: hidden;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            background: linear-gradient(135deg, #1a4731 0%, #2d7a4f 50%, #4caf7d 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            animation: bgMove 20s linear infinite;
+        }
+
+        @keyframes bgMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 30px); }
+        }
+
+        .badge-top {
+            display: inline-block;
+            background: var(--dourado);
+            color: #333;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 6px 18px;
+            border-radius: 30px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 6vw, 3.8rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            position: relative;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 span {
+            color: var(--dourado);
+        }
+
+        .hero p.subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            opacity: 0.9;
+            max-width: 650px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+            position: relative;
+        }
+
+        /* ── HERO IMAGE ── */
+        .hero-image-wrap {
+            position: relative;
+            max-width: 520px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-image-wrap img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            border: 4px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-badge-float {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            background: var(--laranja);
+            color: white;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 13px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            line-height: 1.2;
+            border: 3px solid white;
+        }
+
+        .hero-badge-float .big {
+            font-size: 22px;
+            display: block;
+        }
+
+        /* ── CTA BUTTON ── */
+        .btn-cta {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--dourado), #e0a820);
+            color: #1a1a1a;
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 20px 50px;
+            border-radius: 60px;
+            text-decoration: none;
+            box-shadow: 0 10px 35px rgba(240,192,64,0.5);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 16px 45px rgba(240,192,64,0.65);
+        }
+
+        .btn-cta .sub-btn {
+            display: block;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 0;
+            margin-top: 4px;
+            text-transform: none;
+            opacity: 0.75;
+        }
+
+        .hero-garantia {
+            font-size: 13px;
+            opacity: 0.7;
+            margin-top: 16px;
+        }
+
+        /* ── TRUST BAR ── */
+        .trust-bar {
+            background: #1a4731;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .trust-item .icon {
+            font-size: 20px;
+        }
+
+        /* ── SECTION TITLES ── */
+        .section {
+            padding: 70px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.6rem, 4vw, 2.5rem);
+            font-weight: 900;
+            color: var(--verde);
+            margin-bottom: 12px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #666;
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto 50px;
+            line-height: 1.7;
+        }
+
+        .divider {
+            width: 60px;
+            height: 4px;
+            background: var(--dourado);
+            margin: 12px auto 20px;
+            border-radius: 4px;
+        }
+
+        /* ── PROBLEMA ── */
+        .problema {
+            background: white;
+        }
+
+        .problema-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .problema-card {
+            background: #fff8f0;
+            border-left: 5px solid var(--laranja);
+            border-radius: 12px;
+            padding: 24px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .problema-card .emoji {
+            font-size: 28px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .problema-card strong {
+            color: var(--laranja);
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+        }
+
+        /* ── SOLUÇÃO ── */
+        .solucao {
+            background: linear-gradient(135deg, #f0f9f4, #e8f5ee);
+        }
+
+        .solucao-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .livro-mockup {
+            position: relative;
+            max-width: 400px;
+            margin: 0 auto 40px;
+        }
+
+        .livro-mockup img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.2);
+        }
+
+        /* ── O QUE VOCÊ RECEBE ── */
+        .receitas {
+            background: white;
+        }
+
+        .receitas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .receita-card {
+            background: var(--bege);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.25s, box-shadow 0.25s;
+            text-align: center;
+        }
+
+        .receita-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .receita-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .receita-card .card-body {
+            padding: 16px 12px;
+        }
+
+        .receita-card h3 {
+            font-size: 1rem;
+            color: var(--verde);
+            margin-bottom: 6px;
+        }
+
+        .receita-card p {
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        /* ── NUMEROS ── */
+        .numeros {
+            background: linear-gradient(135deg, var(--verde), #1a4731);
+            color: white;
+            text-align: center;
+        }
+
+        .numeros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 32px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .numero-item .big-num {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            color: var(--dourado);
+            line-height: 1;
+        }
+
+        .numero-item p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            margin-top: 8px;
+        }
+
+        /* ── DEPOIMENTOS ── */
+        .depoimentos {
+            background: var(--cinza);
+        }
+
+        .dep-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .dep-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .dep-card::before {
+            content: '"';
+            font-size: 80px;
+            color: var(--verde-claro);
+            opacity: 0.2;
+            position: absolute;
+            top: -10px;
+            left: 16px;
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .stars {
+            color: var(--dourado);
+            font-size: 18px;
+            margin-bottom: 14px;
+        }
+
+        .dep-card p {
+            font-size: 0.97rem;
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 18px;
+        }
+
+        .dep-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dep-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--verde-claro);
+        }
+
+        .dep-name {
+            font-weight: 700;
+            color: var(--verde);
+            font-size: 0.95rem;
+        }
+
+        .dep-loc {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        /* ── OFERTA ── */
+        .oferta {
+            background: linear-gradient(135deg, #1a4731, #2d7a4f);
+            color: white;
+            text-align: center;
+        }
+
+        .oferta-box {
+            background: white;
+            border-radius: 24px;
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 50px 40px;
+            color: var(--texto);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+        }
+
+        .preco-de {
+            font-size: 1rem;
+            color: #999;
+            text-decoration: line-through;
+            margin-bottom: 6px;
+        }
+
+        .preco-por {
+            font-size: clamp(3rem, 10vw, 5rem);
+            font-weight: 900;
+            color: var(--verde);
+            line-height: 1;
+        }
+
+        .preco-por span {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            vertical-align: super;
+        }
+
+        .preco-desc {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .oferta-lista {
+            text-align: left;
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .oferta-lista li {
+            padding: 8px 0;
+            font-size: 0.97rem;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .oferta-lista li:last-child {
+            border: none;
+        }
+
+        .check {
+            color: var(--verde);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* ── GARANTIA ── */
+        .garantia {
+            background: #fff8f0;
+        }
+
+        .garantia-box {
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            border: 2px solid #f0e0c0;
+        }
+
+        .garantia-icon {
+            font-size: 70px;
+            flex-shrink: 0;
+        }
+
+        .garantia-box h2 {
+            color: var(--verde);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .garantia-box p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 0.97rem;
+        }
+
+        /* ── FAQ ── */
+        .faq {
+            background: white;
+        }
+
+        .faq-list {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            overflow: hidden;
+        }
+
+        .faq-q {
+            padding: 20px 24px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--verde);
+            font-size: 1rem;
+            background: #f9f9f9;
+        }
+
+        .faq-q .toggle {
+            font-size: 22px;
+            font-weight: 300;
+            color: var(--verde-claro);
+        }
+
+        .faq-a {
+            padding: 0 24px 20px;
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            display: none;
+        }
+
+        .faq-item.open .faq-a {
+            display: block;
+        }
+
+        .faq-item.open .faq-q {
+            background: #f0f9f4;
+        }
+
+        /* ── FINAL CTA ── */
+        .final-cta {
+            background: linear-gradient(135deg, #f0c040, #e0a820);
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .final-cta h2 {
+            font-size: clamp(1.6rem, 4vw, 2.8rem);
+            color: #1a1a1a;
+            margin-bottom: 14px;
+            font-weight: 900;
+        }
+
+        .final-cta p {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 36px;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-cta-dark {
+            display: inline-block;
+            background: #1a4731;
+            color: white;
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 20px 50px;
+            border-radius: 60px;
+            text-decoration: none;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-cta-dark:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 45px rgba(0,0,0,0.35);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #111;
+            color: #888;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 13px;
+        }
+
+        footer a { color: #aaa; }
+
+        /* ── FLOATING BAR ── */
+        .floating-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--verde);
+            color: white;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 999;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .floating-bar p {
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            font-weight: 600;
+        }
+
+        .floating-bar .price-mini {
+            color: var(--dourado);
+            font-size: 1.3rem;
+            font-weight: 900;
+        }
+
+        .floating-bar a {
+            background: var(--dourado);
+            color: #1a1a1a;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 900;
+            text-decoration: none;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            transition: transform 0.2s;
+        }
+
+        .floating-bar a:hover { transform: scale(1.05); }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 600px) {
+            .garantia-box {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 24px;
+            }
+            .oferta-box {
+                padding: 36px 24px;
+            }
+            .floating-bar {
+                justify-content: center;
+            }
+        }
+
+        /* ── PULSE ANIMATION ── */
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 10px 35px rgba(240,192,64,0.5); }
+            50% { box-shadow: 0 10px 60px rgba(240,192,64,0.9); }
+        }
+
+        .btn-pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* progress bar */
+        .stock-bar {
+            background: #e8e8e8;
+            border-radius: 10px;
+            height: 10px;
+            margin: 10px 0 6px;
+            overflow: hidden;
+        }
+        .stock-fill {
+            background: linear-gradient(90deg, var(--verde), var(--verde-claro));
+            height: 100%;
+            width: 82%;
+            border-radius: 10px;
+        }
+        .stock-text {
+            font-size: 12px;
+            color: #e07b39;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section class="hero">
+    <div class="badge-top">🌿 Nouveauté 2026 · Édition Complète</div>
+
+    <h1>
+        <span>500 Recettes</span> Sans Gluten<br>
+        Qui Vous Feront <span>Adorer Cuisiner</span>
+    </h1>
+
+    <p class="subtitle">
+        Du petit-déjeuner au dessert, découvrez des recettes savoureuses, simples et 100&nbsp;% sans gluten — même si vous ne savez pas cuisiner.
+    </p>
+
+    <div class="hero-image-wrap">
+        <img
+            src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80"
+            alt="Recettes sans gluten colorées et appétissantes"
+        />
+        <div class="hero-badge-float">
+            <span class="big">500</span>
+            Recettes<br>Incluses
+        </div>
+    </div>
+
+    <a href="#oferta" class="btn-cta btn-pulse">
+        🛒 Je Veux Mes 500 Recettes
+        <span class="sub-btn">Accès immédiat · Seulement 9 €</span>
+    </a>
+
+    <p class="hero-garantia">🔒 Paiement sécurisé · Satisfait ou remboursé 30 jours</p>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+    <div class="trust-item"><span class="icon">⚡</span> Accès instantané</div>
+    <div class="trust-item"><span class="icon">📱</span> Compatible mobile</div>
+    <div class="trust-item"><span class="icon">🌿</span> 100 % sans gluten</div>
+    <div class="trust-item"><span class="icon">⭐</span> +12 000 familles satisfaites</div>
+    <div class="trust-item"><span class="icon">🔒</span> Garanti 30 jours</div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PROBLÈME
+═══════════════════════════════════════════ -->
+<section class="section problema">
+    <div class="section-title">Vous en avez assez de…</div>
+    <div class="divider"></div>
+    <p class="section-sub">Vivre sans gluten ne devrait pas signifier vivre sans plaisir. Pourtant, vous reconnaissez peut-être ces situations :</p>
+
+    <div class="problema-grid">
+        <div class="problema-card">
+            <span class="emoji">😩</span>
+            <strong>Manque d'inspiration</strong>
+            Toujours les mêmes plats répétitifs, fades et monotones au quotidien.
+        </div>
+        <div class="problema-card">
+            <span class="emoji">💸</span>
+            <strong>Produits hors de prix</strong>
+            Les aliments sans gluten du commerce coûtent une fortune pour une qualité décevante.
+        </div>
+        <div class="problema-card">
+            <span class="emoji">😟</span>
+            <strong>Peur de se tromper</strong>
+            Incertitude permanente sur les ingrédients, les traces, les substituts.
+        </div>
+        <div class="problema-card">
+            <span class="emoji">🍽️</span>
+            <strong>Repas de famille compliqués</strong>
+            Cuisiner séparément, expliquer à tout le monde, se sentir exclu à table.
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SOLUTION
+═══════════════════════════════════════════ -->
+<section class="section solucao">
+    <div class="section-title">La solution est enfin là</div>
+    <div class="divider"></div>
+    <p class="section-sub">Un guide complet de 500 recettes créées pour que cuisiner sans gluten soit un vrai plaisir — pas une contrainte.</p>
+
+    <div class="livro-mockup">
+        <img
+            src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&q=80"
+            alt="Guide de recettes sans gluten"
+        />
+    </div>
+
+    <div style="max-width:700px;margin:0 auto;text-align:center;">
+        <p style="font-size:1.1rem;line-height:1.8;color:#444;">
+            Chaque recette est <strong style="color:var(--verde)">testée, validée et certifiée sans gluten</strong>. Avec des ingrédients simples que vous trouvez dans n'importe quel supermarché. Des étapes claires, des photos appétissantes, des astuces de chef — accessible à tous, même aux débutants.
+        </p>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     RECEITAS
+═══════════════════════════════════════════ -->
+<section class="section receitas">
+    <div class="section-title">Ce qui vous attend à l'intérieur</div>
+    <div class="divider"></div>
+    <p class="section-sub">Des recettes pour chaque moment de la journée, chaque envie, chaque occasion.</p>
+
+    <div class="receitas-grid">
+        <div class="receita-card">
+            <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&q=75" alt="Petit-déjeuner sans gluten" />
+            <div class="card-body">
+                <h3>🌅 Petits-déjeuners</h3>
+                <p>Pancakes, granola, pains, smoothies bowl…</p>
+            </div>
+        </div>
+        <div class="receita-card">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=75" alt="Salades et entrées sans gluten" />
+            <div class="card-body">
+                <h3>🥗 Salades & Entrées</h3>
+                <p>Fraîches, colorées et ultra-nutritives.</p>
+            </div>
+        </div>
+        <div class="receita-card">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=400&q=75" alt="Plats principaux sans gluten" />
+            <div class="card-body">
+                <h3>🍲 Plats Principaux</h3>
+                <p>Pâtes, risottos, quiches, woks et bien plus.</p>
+            </div>
+        </div>
+        <div class="receita-card">
+            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=75" alt="Desserts sans gluten" />
+            <div class="card-body">
+                <h3>🍰 Desserts & Gâteaux</h3>
+                <p>Moelleux, tarte, cookies, fondant au chocolat…</p>
+            </div>
+        </div>
+        <div class="receita-card">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&q=75" alt="Snacks sans gluten" />
+            <div class="card-body">
+                <h3>🥨 Snacks & Apéro</h3>
+                <p>Crackers, dips, bouchées, chips maison…</p>
+            </div>
+        </div>
+        <div class="receita-card">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=75" alt="Pain sans gluten" />
+            <div class="card-body">
+                <h3>🍞 Pains & Viennoiseries</h3>
+                <p>Baguette, brioche, croissant sans gluten.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     NÚMEROS
+═══════════════════════════════════════════ -->
+<section class="section numeros">
+    <div class="section-title" style="color:white;">Des chiffres qui parlent</div>
+    <div class="divider" style="background:var(--dourado);"></div>
+    <div class="numeros-grid">
+        <div class="numero-item">
+            <div class="big-num">500</div>
+            <p>Recettes 100 % sans gluten</p>
+        </div>
+        <div class="numero-item">
+            <div class="big-num">12k+</div>
+            <p>Familles déjà transformées</p>
+        </div>
+        <div class="numero-item">
+            <div class="big-num">30j</div>
+            <p>Garantie satisfait ou remboursé</p>
+        </div>
+        <div class="numero-item">
+            <div class="big-num">9€</div>
+            <p>Prix unique, accès à vie</p>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     DEPOIMENTOS
+═══════════════════════════════════════════ -->
+<section class="section depoimentos">
+    <div class="section-title">Ce qu'ils en disent</div>
+    <div class="divider"></div>
+    <p class="section-sub">Des milliers de personnes ont déjà transformé leur quotidien grâce à ces recettes.</p>
+
+    <div class="dep-grid">
+        <div class="dep-card">
+            <div class="stars">★★★★★</div>
+            <p>« Je suis cœliaque depuis 5 ans et je cherchais enfin quelque chose de complet. Ce guide est une révélation ! Mes enfants adorent les pancakes et même mon mari qui n'est pas intolérant réclame les recettes ! »</p>
+            <div class="dep-author">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" class="dep-avatar" alt="Marie" />
+                <div>
+                    <div class="dep-name">Marie L.</div>
+                    <div class="dep-loc">Lyon, France</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dep-card">
+            <div class="stars">★★★★★</div>
+            <p>« Pour 9 euros, je ne m'attendais pas à autant. 500 recettes variées, bien expliquées, avec des ingrédients faciles à trouver. Je recommande à 100 % à tous ceux qui veulent manger sain et savoureux. »</p>
+            <div class="dep-author">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" class="dep-avatar" alt="Thomas" />
+                <div>
+                    <div class="dep-name">Thomas M.</div>
+                    <div class="dep-loc">Bordeaux, France</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dep-card">
+            <div class="stars">★★★★★</div>
+            <p>« Ma fille de 8 ans est intolérante au gluten et elle souffrait de ne pas manger comme les autres. Grâce à ces recettes, elle a enfin ses propres gâteaux d'anniversaire. Merci du fond du cœur ! »</p>
+            <div class="dep-author">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" class="dep-avatar" alt="Sophie" />
+                <div>
+                    <div class="dep-name">Sophie D.</div>
+                    <div class="dep-loc">Nantes, France</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     OFERTA
+═══════════════════════════════════════════ -->
+<section class="section oferta" id="oferta">
+    <div class="section-title" style="color:white;margin-bottom:40px;">Votre offre exclusive aujourd'hui</div>
+
+    <div class="oferta-box">
+        <div class="preco-de">Valeur réelle : 47 €</div>
+        <div class="preco-por"><span>€</span>9</div>
+        <p class="preco-desc">Paiement unique · Accès à vie · Mise à jour incluse</p>
+
+        <div class="stock-bar"><div class="stock-fill"></div></div>
+        <div class="stock-text">⚠️ Offre disponible pour encore 47 personnes au tarif promotionnel</div>
+
+        <ul class="oferta-lista" style="margin-top:20px;">
+            <li><span class="check">✓</span> 500 recettes 100 % sans gluten</li>
+            <li><span class="check">✓</span> Index complet par catégorie</li>
+            <li><span class="check">✓</span> Guide des substituts d'ingrédients</li>
+            <li><span class="check">✓</span> Conseils nutrition & bien-être</li>
+            <li><span class="check">✓</span> Compatible mobile, tablette & PC</li>
+            <li><span class="check">✓</span> Mises à jour gratuites à vie</li>
+            <li><span class="check">✓</span> Garantie satisfait ou remboursé 30 jours</li>
+        </ul>
+
+        <a href="#" class="btn-cta btn-pulse" style="width:100%;display:block;text-align:center;">
+            🛒 Oui, Je Prends Mes 500 Recettes !
+            <span class="sub-btn">Accès immédiat après paiement · Seulement 9 €</span>
+        </a>
+
+        <p style="font-size:12px;color:#aaa;margin-top:16px;">
+            🔒 Paiement 100 % sécurisé · Visa, Mastercard, PayPal
+        </p>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     GARANTIA
+═══════════════════════════════════════════ -->
+<section class="section garantia">
+    <div class="garantia-box">
+        <div class="garantia-icon">🛡️</div>
+        <div>
+            <h2>Garantie 30 Jours Sans Risque</h2>
+            <p>
+                Nous sommes convaincus que vous allez adorer ce guide. Mais si pour une raison quelconque vous n'êtes pas satisfait dans les 30 jours suivant votre achat, nous vous remboursons intégralement — sans question, sans délai, sans stress.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FAQ
+═══════════════════════════════════════════ -->
+<section class="section faq">
+    <div class="section-title">Questions fréquentes</div>
+    <div class="divider"></div>
+    <div class="faq-list">
+
+        <div class="faq-item open">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                Comment accéder au guide après l'achat ?
+                <span class="toggle">−</span>
+            </div>
+            <div class="faq-a">
+                Immédiatement après votre paiement, vous recevrez un e-mail avec votre lien d'accès. Vous pouvez consulter le guide depuis n'importe quel appareil : téléphone, tablette ou ordinateur.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                Les recettes sont-elles adaptées aux débutants ?
+                <span class="toggle">+</span>
+            </div>
+            <div class="faq-a">
+                Absolument ! Chaque recette est rédigée avec des étapes claires et simples. Même si vous n'avez jamais cuisiné sans gluten, vous réussirez dès le premier essai.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                Les ingrédients sont-ils faciles à trouver ?
+                <span class="toggle">+</span>
+            </div>
+            <div class="faq-a">
+                Oui. Nous avons sélectionné des ingrédients disponibles dans la plupart des supermarchés français. Farine de riz, fécule de maïs, farine d'amande — des produits simples et accessibles.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                Est-ce que la garantie est vraiment sans condition ?
+                <span class="toggle">+</span>
+            </div>
+            <div class="faq-a">
+                Oui, totalement. Si vous n'êtes pas satisfait dans les 30 jours, envoyez-nous simplement un e-mail et nous vous remboursons sans poser de question.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                Ce guide est-il adapté aux enfants ?
+                <span class="toggle">+</span>
+            </div>
+            <div class="faq-a">
+                Oui ! Une grande partie des recettes sont parfaites pour toute la famille. Des gâteaux d'anniversaire aux pancakes du weekend, vos enfants n'y verront que du feu.
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FINAL CTA
+═══════════════════════════════════════════ -->
+<section class="final-cta">
+    <h2>Prêt(e) à réinventer votre cuisine ?</h2>
+    <p>Rejoignez +12 000 personnes qui cuisinent sans gluten avec plaisir, au prix d'un café.</p>
+    <a href="#oferta" class="btn-cta-dark">
+        🌿 Je Commence Maintenant — 9 € Seulement
+    </a>
+    <p style="font-size:13px;color:#555;margin-top:16px;">Accès immédiat · Garantie 30 jours · Sans abonnement</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Recettes Sans Gluten · Tous droits réservés</p>
+    <p style="margin-top:8px;">
+        <a href="#">Mentions légales</a> · <a href="#">Politique de confidentialité</a> · <a href="#">Contact</a>
+    </p>
+</footer>
+
+<!-- FLOATING BAR -->
+<div class="floating-bar">
+    <p>500 Recettes Sans Gluten · <span class="price-mini">9 €</span> seulement</p>
+    <a href="#oferta">Je veux mes recettes 🛒</a>
+</div>
+
+<!-- SCRIPT FAQ -->
+<script>
+    function toggleFaq(el) {
+        const item = el.parentElement;
+        const toggle = el.querySelector('.toggle');
+        const isOpen = item.classList.contains('open');
+
+        document.querySelectorAll('.faq-item').forEach(i => {
+            i.classList.remove('open');
+            i.querySelector('.toggle').textContent = '+';
+        });
+
+        if (!isOpen) {
+            item.classList.add('open');
+            toggle.textContent = '−';
+        }
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href="#oferta"]').forEach(a => {
+        a.addEventListener('click', e => {
+            e.preventDefault();
+            document.getElementById('oferta').scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+</script>
+
+</body>
+</html>
